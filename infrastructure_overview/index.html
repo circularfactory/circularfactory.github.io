@@ -4,21 +4,320 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Data and Information Infrastructure – CRC 1574 Circular Factory</title>
+<title>SFB1574 - Circular Factory Data and Information Infrastructure</title>
+<meta name="description" content="Ontologies, research data management and the knowledge graph of the Collaborative Research Center 1574 Circular Factory for the Perpetual Product.">
 <style>
-body{margin:0;font-family:Roboto,Arial,Helvetica,sans-serif;font-weight:300;color:#404040;background:#fff;line-height:1.5}
-main{max-width:860px;margin:0 auto;padding:18vh 24px 40px}
-h1{display:inline-block;margin:0;font-weight:300;font-size:44px;line-height:1.18;padding-bottom:4px;border-bottom:5px solid #00876c}
-p{font-size:17px;margin:28px 0 0}
-a{color:#00876c;text-decoration:none}
+@font-face{font-family:Roboto;font-weight:300;font-display:swap;src:url(assets/roboto-300.woff2) format("woff2")}
+@font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url(assets/roboto-regular.woff2) format("woff2")}
+@font-face{font-family:Roboto;font-weight:700;font-display:swap;src:url(assets/roboto-700.woff2) format("woff2")}
+
+/* Design follows sfb1574.kit.edu/english: green #00876c, Roboto 300 body,
+   bold headings with a short green line, tiles on the stage, dark cards. */
+:root{
+  --green:#00876c;
+  --green-rgba:rgba(0,135,108,.88);
+  --text:#404040;
+  --black:#000;
+  --grey:#808080;
+  --grey-line:#e5e5e5;
+  --kg-bg:#d4dce4;
+  --content:1230px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Roboto,Arial,Helvetica,sans-serif;font-weight:300;color:var(--text);font-size:16px;line-height:1.5;background:#fff}
+a{color:var(--green);text-decoration:none}
 a:hover{text-decoration:underline}
+.content{max-width:calc(var(--content) + 48px);margin:0 auto;padding:0 24px}
+
+
+/* 1 stage (the SFB home page: photo, title, tiles) */
+.stage{position:relative;height:700px;max-width:1920px;margin:0 auto;overflow:hidden;background:var(--kg-bg)} /* as the SFB stage: at most 1920 px, centred */
+.stage video,.stage img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(40,50,58,.22)}
+.stage .content{position:relative;z-index:2;height:100%;padding-top:80px}
+.stage h1{display:inline-block;margin:0;color:#fff;font-weight:300;font-size:58px;line-height:1.18;max-width:1000px;padding-bottom:4px;border-bottom:5px solid var(--green);text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.tiles{position:absolute;left:24px;right:24px;bottom:50px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:31px;max-width:var(--content);margin:0 auto}
+.tile{display:block;background:var(--green-rgba);color:#fff;border-radius:6px;padding:18px 26px 22px}
+.tile:hover{text-decoration:none;background:var(--green)}
+.tile h3{margin:0;font-size:26px;font-weight:300;line-height:1.23}
+.tile p{margin:14px 0 0;font-size:13px;font-weight:400}
+.tile p::after{content:"\2192";display:inline-block;margin-left:10px;font-weight:700;transition:transform .2s}
+.tile:hover p::after{transform:translateX(4px)}
+
+/* 2 status figures */
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:56px 0 8px}
+.fig .v{font-size:46px;font-weight:300;line-height:1.1;color:var(--text)}
+.fig .v::after{content:"";display:block;width:85px;height:5px;background:var(--green);margin:10px 0 10px}
+.fig .l{font-size:15px;font-weight:700;color:var(--black)}
+.figsrc{font-size:13px;color:var(--grey);margin:18px 0 0}
+
+/* sections, as the blocks of the SFB home page */
+section{padding-top:80px}
+h2{font-size:40px;font-weight:700;line-height:1.2;margin:0;color:var(--text)}
+h2::after{content:"";display:block;width:85px;height:5px;background:var(--green);margin-top:8px}
+.sub{font-weight:700;color:var(--black);margin:30px 0 0}
+.text{max-width:1230px;margin:18px 0 0}
+.text strong{font-weight:700}
+
+/* 3 ontologies: module map (to be replaced) */
+.map{border:1px solid var(--grey-line);border-radius:4px;padding:18px 10px 6px;margin:30px 0 0}
+.map svg{width:100%;height:auto;display:block}
+.map .cap{font-size:13px;color:var(--grey);padding:0 16px 8px}
+.map g.mod{cursor:pointer}
+.map g.mod rect{fill:#fff;stroke:var(--green);stroke-width:2}
+.map g.mod.core rect{fill:var(--green)}
+.map g.mod.core text{fill:#fff}
+.map g.ext rect{fill:#fff;stroke:#adadad;stroke-width:1.5;stroke-dasharray:4 3}
+.map g.ext text{fill:var(--grey)}
+.map text{font-family:Roboto,Arial,sans-serif;font-size:15px;font-weight:400;fill:var(--text)}
+.map text.sm{font-size:12px;fill:var(--grey);font-weight:300}
+.map path{fill:none;stroke:#adadad;stroke-width:1.6}
+.map path.ext{stroke-dasharray:4 3;stroke:#c4c4c4}
+.map.hl path{opacity:.15}
+.map.hl path.on{opacity:1;stroke:var(--green);stroke-width:2.4}
+.map.hl g.mod:not(.on),.map.hl g.ext:not(.on){opacity:.35}
+
+/* 3 ontologies: one tile per module (version 2 design) */
+.ontos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.onto{display:flex;background:#f2f2f2;border-left:6px solid var(--green);min-height:110px}
+.onto .px{flex:none;width:118px;background:#e4e4e4;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:var(--text)}
+.onto .px small{font-size:12px;font-weight:400;color:#808080;margin-top:2px}
+.onto .body{padding:14px 20px 12px}
+.onto h3{font-size:18px;margin:0 0 4px}
+.onto p{margin:0 0 8px;font-size:15px;line-height:1.45}
+.onto .links{font-size:14px;font-weight:700}
+.onto .links a::before{content:"\2192\00a0"}
+
+/* 4 research data management (placeholder) */
+.placeholder{border:2px dashed #c4c4c4;border-radius:6px;padding:24px 28px;margin-top:30px;color:var(--grey)}
+.placeholder .tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;background:#eee;color:#666;padding:3px 8px;border-radius:2px;margin-bottom:10px}
+.placeholder ul{margin:8px 0 0;padding-left:20px}
+
+/* 5 knowledge graph: the video only, as the WG blocks */
+.kgvideo{width:100%;display:block;margin-top:30px;background:var(--kg-bg)}
+
+/* 6 runtime system: short text, references, three small tiles */
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:18px}
+.refs{list-style:none;margin:0;padding:0}
+.refs li{margin:0 0 8px}
+.refs li::before{content:"\2192\00a0";color:var(--green);font-weight:700}
+.ontos.three{grid-template-columns:repeat(3,1fr);margin-top:26px}
+.onto .links a{white-space:nowrap;display:inline-block}
+.onto .links a+a{margin-left:16px}
+.ontos.three .onto .px{width:92px}
+.onto .body code{font-family:inherit;font-weight:700}
+
+/* end line */
+.end{margin-top:90px;border-top:1px solid var(--grey-line);padding:22px 0 30px;font-size:13px;color:var(--grey)}
+
+/* tablet */
+@media (max-width:1000px){
+  .stage h1{font-size:44px}
+  .tiles{grid-template-columns:1fr 1fr;gap:20px}
+  .figs{grid-template-columns:1fr 1fr}
+  .ontos{grid-template-columns:1fr}
+  .rt{grid-template-columns:1fr;gap:10px}
+}
+/* phone: tiles turn into white text links, as on the SFB page */
+@media (max-width:640px){
+  .stage{height:auto}
+  .stage .content{height:auto;padding-top:40px;padding-bottom:28px}
+  .stage h1{font-size:34px;border-bottom-width:4px}
+  .tiles{position:relative;left:0;right:0;bottom:0;display:block;margin:0;padding:0 24px 30px}
+  .tile{background:none;padding:0;border-radius:0;display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .tile h3{font-size:15px;font-weight:700}
+  .tile p{display:none}
+  .tile::after{content:"\2192";font-weight:700;font-size:18px}
+  section{padding-top:50px}
+  h2{font-size:29px}
+  .figs{gap:22px;padding-top:40px}
+  .fig .v{font-size:34px}
+  .map{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .map svg{min-width:760px}
+  .onto .px{width:84px;font-size:18px}
+  .ontos.three{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.stage video{display:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Data and Information Infrastructure of the Circular Factory</h1>
-  <p>This page is in preparation. It will give an overview of the ontologies, the research data management and the knowledge graph of CRC 1574 Circular Factory for the Perpetual Product.</p>
-  <p>Until then: <a href="https://circularfactory.github.io/">tools and ontologies</a> · <a href="https://www.sfb1574.kit.edu/english/index.php">CRC 1574</a></p>
-</main>
+
+<!-- 1: stage -->
+<div class="stage">
+  <img class="poster" src="assets/kg-poster.jpg" alt="">
+  <video class="slow" autoplay muted loop playsinline preload="auto" poster="assets/kg-poster.jpg" aria-hidden="true">
+    <source src="assets/kg-story.mp4" type="video/mp4">
+  </video>
+  <div class="content">
+    <h1>Data and Information Infrastructure of the Circular Factory</h1>
+  </div>
+  <div class="tiles">
+    <a class="tile" href="#ontologies"><h3>Ontologies</h3><p>More information</p></a>
+    <a class="tile" href="#rdm"><h3>Research Data Management</h3><p>More information</p></a>
+    <a class="tile" href="#graph"><h3>Knowledge Graph</h3><p>More information</p></a>
+  </div>
+</div>
+
+<!-- 2: status -->
+<div class="content">
+  <div class="figs">
+    <div class="fig"><div class="v">2.2 M</div><div class="l">triples with inference</div></div>
+    <div class="fig"><div class="v">387 k</div><div class="l">stored triples</div></div>
+    <div class="fig"><div class="v">7</div><div class="l">ontologies</div></div>
+    <div class="fig"><div class="v">273</div><div class="l">classes, 264 properties</div></div>
+  </div>
+  <p class="figsrc">Knowledge graph: counted on 15 Dec 2026 over the 13 GraphDB repositories of CRC 1574 at KIT, without test, learning and disposable repositories. Ontologies: the core ontology and its sub-ontologies as published.</p>
+</div>
+
+<!-- 3: ontologies -->
+<section id="ontologies">
+  <div class="content">
+    <h2>Ontologies</h2>
+    <p class="sub">Working Group Knowledge Modeling</p>
+    <p class="text">The Knowledge Modeling Working Group (WG) develops and maintains the modular ontology design for the Circular Factory and supports the subprojects in building their module ontologies. The ontologies are the foundation of the ontology-based knowledge backbone of the Circular Factory: a <strong>core ontology</strong> defines the common entities and relations of products, processes, and resources, and sub-ontologies extend it for the individual domains. They are published under the persistent namespace <a href="https://w3id.org/circularfactory">w3id.org/circularfactory</a>.</p>
+
+    <div class="map" id="map">
+      <svg viewBox="0 0 1180 400" role="img" aria-label="Import relations between the core ontology and the sub-ontologies">
+        <path data-a="IntralogisticSystem" data-b="Core" d="M300 120 C 420 120, 450 200, 515 200"/>
+        <path data-a="ManipulationSystem" data-b="Core" d="M300 290 C 420 290, 450 210, 515 210"/>
+        <path data-a="ManipulationSystem" data-b="IntralogisticSystem" d="M190 266 L 190 144"/>
+        <path data-a="PerpetualProduct" data-b="Core" d="M845 70 C 760 70, 740 190, 665 195"/>
+        <path data-a="ReprocessingSystem" data-b="Core" d="M845 205 L 665 205"/>
+        <path data-a="TransformerCell" data-b="Core" d="M845 330 C 760 330, 740 220, 665 215"/>
+        <path data-a="TransformerCell" data-b="PerpetualProduct" d="M870 306 C 790 250, 790 150, 870 94"/>
+        <path class="ext" data-a="ReprocessingSystem" data-b="std" d="M1085 205 L 1105 205"/>
+        <path class="ext" data-a="TransformerCell" data-b="std" d="M1085 330 C 1100 330, 1100 250, 1105 230"/>
+
+        <g class="mod" data-id="IntralogisticSystem" data-href="https://circularfactory.github.io/IntralogisticSystem/latest/"><rect x="80" y="96" width="220" height="48" rx="4"/><text x="190" y="125" text-anchor="middle">Intralogistic System</text></g>
+        <g class="mod" data-id="ManipulationSystem" data-href="https://circularfactory.github.io/ManipulationSystem/latest/"><rect x="80" y="266" width="220" height="48" rx="4"/><text x="190" y="295" text-anchor="middle">Manipulation System</text></g>
+        <g class="mod core" data-id="Core" data-href="https://circularfactory.github.io/Core/latest/"><rect x="515" y="172" width="150" height="66" rx="4"/><text x="590" y="203" text-anchor="middle" style="font-size:19px;font-weight:700">Core</text><text x="590" y="224" text-anchor="middle" class="sm" style="fill:#fff">cfc:</text></g>
+        <g class="mod" data-id="PerpetualProduct" data-href="https://circularfactory.github.io/PerpetualProduct/latest/"><rect x="845" y="46" width="240" height="48" rx="4"/><text x="965" y="75" text-anchor="middle">Perpetual Product</text></g>
+        <g class="mod" data-id="ReprocessingSystem" data-href="https://circularfactory.github.io/ReprocessingSystem/latest/"><rect x="845" y="181" width="240" height="48" rx="4"/><text x="965" y="210" text-anchor="middle">Reprocessing System</text></g>
+        <g class="mod" data-id="TransformerCell" data-href="https://circularfactory.github.io/TransformerCell/latest/"><rect x="845" y="306" width="240" height="48" rx="4"/><text x="965" y="335" text-anchor="middle">Transformer Cell</text></g>
+        <g class="mod" data-id="UncertaintyQuantification" data-href="https://circularfactory.github.io/UncertaintyQuantification/latest/"><rect x="440" y="320" width="300" height="48" rx="4"/><text x="590" y="349" text-anchor="middle">Uncertainty Quantification</text></g>
+        <g class="ext" data-id="std"><rect x="1105" y="150" width="70" height="110" rx="4"/><text x="1140" y="180" text-anchor="middle" class="sm">PROV-O</text><text x="1140" y="200" text-anchor="middle" class="sm">SOSA</text><text x="1140" y="220" text-anchor="middle" class="sm">OWL-Time</text><text x="1140" y="240" text-anchor="middle" class="sm">QUDT</text></g>
+        <text x="590" y="390" text-anchor="middle" class="sm">used by ProbSPARQL for uncertain measurements</text>
+      </svg>
+      <div class="cap">A line means "imports". Point at a module to see its links; click it to open its documentation.</div>
+    </div>
+
+    <div class="ontos" id="ontolist"></div>
+  </div>
+</section>
+
+<!-- 4: research data management -->
+<section id="rdm">
+  <div class="content">
+    <h2>Research Data Management</h2>
+    <p class="sub">Research data infrastructure Kadi4Mat</p>
+    <div class="placeholder">
+      <span class="tag">In preparation</span>
+      <div>The public collections of the subprojects in the research data infrastructure Kadi4Mat will be listed here.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5: knowledge graph -->
+<section id="graph">
+  <div class="content">
+    <h2>Knowledge Graph</h2>
+    <video class="kgvideo slow" controls muted loop playsinline preload="metadata" poster="assets/kg-poster.jpg">
+      <source src="assets/kg-story.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- 6: runtime system -->
+<section id="runtime">
+  <div class="content">
+    <h2>Runtime System</h2>
+    <div class="rt">
+      <p style="margin:0">The runtime infrastructure connects the production services and resources on the shop floor to the ontology-based knowledge backbone of the Circular Factory, so that decisions draw on one shared knowledge graph of products, processes, and resources. These repositories contain its open-source reference implementation, built on the KAPPS architecture.</p>
+      <ul class="refs">
+        <li><b>Paper:</b> Hoffmann et al., <i>KAPPS: A knowledge-based CPPS Architecture for the Circular Factory</i>, submitted to the Journal of Manufacturing Systems; preprint: <a href="https://doi.org/10.48550/arXiv.2605.22457">arXiv:2605.22457</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.23772468">Supplementary material of the paper</a> (Zenodo)</li>
+        <li><a href="https://doi.org/10.5281/zenodo.23772750">Open-source reference implementation</a> (Zenodo)</li>
+      </ul>
+    </div>
+    <div class="ontos three">
+      <div class="onto">
+        <div class="px">KSM<small>v0.4.0</small></div>
+        <div class="body">
+          <h3>kapps_semantic_middleware</h3>
+          <p>Semantic middleware for industrial data integration: a resource's state described in an RDF knowledge graph, wired to the real device.</p>
+          <div class="links"><a href="https://circularfactory.github.io/kapps_semantic_middleware/latest/">Documentation</a><a href="https://github.com/circularfactory/kapps_semantic_middleware">GIT-Repository</a></div>
+        </div>
+      </div>
+      <div class="onto">
+        <div class="px">OGM<small>v0.4.1</small></div>
+        <div class="body">
+          <h3>kapps_ogm</h3>
+          <p>Read and write RDF instance data as pydantic models, with the shape derived from the ontology's own OWL restrictions.</p>
+          <div class="links"><a href="https://circularfactory.github.io/kapps_ogm/latest/">Documentation</a><a href="https://github.com/circularfactory/kapps_ogm">GIT-Repository</a></div>
+        </div>
+      </div>
+      <div class="onto">
+        <div class="px">TSI<small>v2.4.0</small></div>
+        <div class="body">
+          <h3>kapps_triplestore_interface</h3>
+          <p>SPARQL queries and atomic updates against a GraphDB triplestore, as callable Python methods.</p>
+          <div class="links"><a href="https://circularfactory.github.io/kapps_triplestore_interface/latest/">Documentation</a><a href="https://github.com/circularfactory/kapps_triplestore_interface">GIT-Repository</a></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<div class="end"><div class="content">Collaborative Research Center 1574 "Circular Factory for the Perpetual Product" · funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) – SFB 1574 – 471687386</div></div>
+
+<script>
+// The knowledge graph videos play at half speed: the original is too restless.
+document.querySelectorAll("video.slow").forEach(v => {
+  const slow = () => { v.defaultPlaybackRate = 0.5; v.playbackRate = 0.5; };
+  slow(); v.addEventListener("loadedmetadata", slow); v.addEventListener("play", slow);
+});
+
+// Ontology modules: data from the published ontology.ttl files (2026-12-18).
+const MODULES = [
+  {id:"Core", name:"Core", prefix:"cfc", v:"1.0.0", c:33, p:36, d:"Central concepts of a circular factory: products, resources, operations and capabilities."},
+  {id:"PerpetualProduct", name:"Perpetual Product", prefix:"product", v:"0.0.9", c:45, p:60, d:"The product and its components over many life cycles."},
+  {id:"IntralogisticSystem", name:"Intralogistic System", abbr:"ILS", v:"1.0.0", c:41, p:36, d:"The modular intralogistics system: modules, transport units and their topology."},
+  {id:"ManipulationSystem", name:"Manipulation System", abbr:"MS", v:"1.1.1", c:33, p:28, d:"Structure, behaviour and capabilities of the manipulator module."},
+  {id:"ReprocessingSystem", name:"Reprocessing System", prefix:"rps", v:"0.1.0", c:74, p:40, d:"Inspection, disassembly and reprocessing of returned products, with provenance."},
+  {id:"TransformerCell", name:"Transformer Cell", prefix:"tfc", v:"0.1.0", c:45, p:61, d:"The reconfigurable robot cell: stations, sensors, poses, trajectories and tolerances."},
+  {id:"UncertaintyQuantification", name:"Uncertainty Quantification", prefix:"uq", v:"2.0.0", c:2, p:3, d:"Uncertain measurements as random variables, queried with ProbSPARQL."}
+];
+const base = id => `https://circularfactory.github.io/${id}/latest/`;
+document.getElementById("ontolist").innerHTML = MODULES.map(m => `
+  <div class="onto">
+    <div class="px">${m.prefix ? m.prefix + ":" : m.abbr}<small>v${m.v}</small></div>
+    <div class="body">
+      <h3>${m.name}</h3>
+      <p>${m.d} <span style="color:#808080">${m.c} classes, ${m.p} properties.</span></p>
+      <div class="links"><a href="${base(m.id)}">Documentation</a></div>
+    </div>
+  </div>`).join("");
+
+// Module map: highlight a module and its import lines; click opens the docs.
+const map = document.getElementById("map");
+map.querySelectorAll("g.mod, g.ext").forEach(g => {
+  const id = g.dataset.id;
+  const on = () => {
+    map.classList.add("hl");
+    g.classList.add("on");
+    map.querySelectorAll("path").forEach(p => {
+      if (p.dataset.a === id || p.dataset.b === id) {
+        p.classList.add("on");
+        [p.dataset.a, p.dataset.b].forEach(x => map.querySelector(`[data-id="${x}"]`)?.classList.add("on"));
+      }
+    });
+  };
+  const off = () => { map.classList.remove("hl"); map.querySelectorAll(".on").forEach(e => e.classList.remove("on")); };
+  g.addEventListener("mouseenter", on); g.addEventListener("mouseleave", off);
+  if (g.dataset.href) g.addEventListener("click", () => location.href = g.dataset.href);
+});
+</script>
 </body>
 </html>
